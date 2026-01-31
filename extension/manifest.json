@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Transcript Search",
+  "version": "1.0.0",
+  "description": "Voice-powered YouTube transcript search with VocalBridge",
+  
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "storage",
+    "tabs"
+  ],
+  
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://vocalbridgeai.com/*",
+    "https://*.livekit.cloud/*",
+    "wss://*.livekit.cloud/*"
+  ],
+  
+  
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Transcript Search"
+  },
+  
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "voice.html", "livekit-client.min.js"],
+      "matches": ["https://www.youtube.com/*", "<all_urls>"]
+    }
+  ]
+}

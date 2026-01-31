@@ -1,0 +1,112 @@
+{
+  "actions": [
+    {
+      "name": "seek_video",
+      "description": "Seek the YouTube player to a specific timestamp",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "time_s": {
+            "type": "number",
+            "description": "Target time in seconds (e.g., 133 for 2:13)",
+            "minimum": 0
+          }
+        },
+        "required": ["time_s"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_results",
+      "description": "Display search results in the extension sidepanel",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The search query that produced these results",
+            "minLength": 1
+          },
+          "matches": {
+            "type": "array",
+            "description": "List of matching transcript segments",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_s": {
+                  "type": "number",
+                  "description": "Segment start time in seconds",
+                  "minimum": 0
+                },
+                "end_s": {
+                  "type": "number",
+                  "description": "Segment end time in seconds",
+                  "minimum": 0
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Transcript text for this segment"
+                },
+                "score": {
+                  "type": "number",
+                  "description": "Relevance score (0-1, higher is better)",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": ["start_s", "end_s", "text"],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 20
+          }
+        },
+        "required": ["query", "matches"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_answer",
+      "description": "Display an answer with cited timestamps in the sidepanel",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "The agent's answer to display",
+            "minLength": 1
+          },
+          "citations": {
+            "type": "array",
+            "description": "List of timestamps supporting the answer (in seconds)",
+            "items": {
+              "type": "number",
+              "description": "Timestamp in seconds",
+              "minimum": 0
+            },
+            "minItems": 0,
+            "maxItems": 10
+          }
+        },
+        "required": ["answer", "citations"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_status",
+      "description": "Update the status indicator in the extension UI",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Status message to display (e.g., 'Searching...')",
+            "maxLength": 100
+          }
+        },
+        "required": ["text"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
